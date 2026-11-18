@@ -1,0 +1,8 @@
+{
+  "name": "edit-preview-jump",
+  "version": "0.1.0",
+  "description": "Click an edit preview in the Claude Code VS Code chat to jump to the change in the editor; previews show at full height.",
+  "author": { "name": "B4ddy" },
+  "repository": "https://github.com/B4ddy/claude-edit-preview-jump",
+  "license": "MIT"
+}

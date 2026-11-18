@@ -1,0 +1,11 @@
+{
+  "name": "claude-edit-preview-jump",
+  "owner": { "name": "B4ddy" },
+  "plugins": [
+    {
+      "name": "edit-preview-jump",
+      "source": "./",
+      "description": "Click an edit preview in the Claude Code VS Code chat to jump to the change in the editor."
+    }
+  ]
+}
