@@ -20,7 +20,7 @@ const os = require('os');
 const path = require('path');
 const { spawnSync } = require('child_process');
 
-const MARK = '/*cc-patch:4*/';
+const MARK = '/*cc-patch:5*/';
 // VS Code and its forks each keep extensions in their own folder.
 const EXT_ROOTS = ['.vscode', '.vscode-insiders', '.vscode-oss', '.cursor', '.windsurf', '.vscode-server', '.vscode-server-insiders'].map(
   (d) => path.join(os.homedir(), d, 'extensions'),
@@ -97,8 +97,9 @@ const PATCHES = {
     ],
     [
       'click opens the editor',
-      /let ([\w$]+)=\(\)=>\{([\w$]+)\(\{original:([\w$]+),modified:([\w$]+),filePath:([\w$]+)\}\)\}/,
-      'let $1=()=>{let O=globalThis.__ccOpener,V=globalThis.event;if(O&&$5&&!(V&&V.altKey)){O.open($5,{searchText:$4,original:$3,flash:!0});return}$2({original:$3,modified:$4,filePath:$5})}',
+      // Newer builds pass extra props after filePath (e.g. isOpenCall); keep them for the modal.
+      /let ([\w$]+)=\(\)=>\{([\w$]+)\(\{original:([\w$]+),modified:([\w$]+),filePath:([\w$]+)((?:,[\w$]+:[\w$]+)*)\}\)\}/,
+      'let $1=()=>{let O=globalThis.__ccOpener,V=globalThis.event;if(O&&$5&&!(V&&V.altKey)){O.open($5,{searchText:$4,original:$3,flash:!0});return}$2({original:$3,modified:$4,filePath:$5$6})}',
     ],
     ['button label', /"Click to expand"/g, '"Open in editor · Alt+click: preview"'],
   ],
